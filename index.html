@@ -1,0 +1,2314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Data Governance Course — Brand & UI Style Guide</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Headings -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Body/UI -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Optional mono -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================
+       DATA GOVERNANCE COURSE — STYLE GUIDE WEBSITE
+       ---------------------------------------------------------
+       Purpose: Internal brand kit + UI system
+       Sections:
+       - Brand positioning
+       - Colors + tokens
+       - Typography rules
+       - Components (buttons, inputs, cards, badges)
+       - Layout + spacing
+       - Imagery + video styles
+       - Motion + interaction
+       - Voice + tone
+       ========================================================= */
+
+    :root{
+      /* ===== Brand Palette (Recommended) ===== */
+      --navy-900:#0B1F2A;     /* Primary (headers, hero, nav) */
+      --teal-600:#0E6E7C;     /* Action (primary CTA, links, focus) */
+      --paper:#FFFFFF;        /* Base */
+      --paper-2:#F7F8FA;      /* Background / surfaces */
+      --ink:#0F172A;          /* Primary text */
+      --muted:#475569;        /* Secondary text */
+      --muted2:#64748B;       /* Tertiary text */
+      --border:#E5E7EB;       /* Border */
+      --accent-lime:#B6F200;  /* Highlight only (badges, tiny emphasis) */
+
+      /* Status */
+      --success:#16A34A;
+      --warning:#F59E0B;
+      --danger:#DC2626;
+      --info:#2563EB;
+
+      /* Typography */
+      --font-head: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      /* Radius */
+      --r-xl: 28px;
+      --r-lg: 20px;
+      --r-md: 16px;
+      --r-sm: 12px;
+
+      /* Shadows */
+      --sh-card: 0 10px 30px rgba(15,23,42,0.08);
+      --sh-panel: 0 14px 40px rgba(15,23,42,0.10);
+      --sh-hero: 0 20px 60px rgba(15,23,42,0.14);
+
+      /* Layout */
+      --max: 1200px;
+      --pad: clamp(16px, 2.6vw, 28px);
+
+      /* Motion */
+      --ease: cubic-bezier(.2,.8,.2,1);
+      --t-fast: 140ms;
+      --t-med: 220ms;
+      --t-slow: 360ms;
+
+      /* Focus */
+      --focus: 0 0 0 4px rgba(14,110,124,0.20);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--font-ui);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+
+    /* ===== Top Nav ===== */
+    header{
+      position: sticky;
+      top:0;
+      z-index: 50;
+      background: rgba(255,255,255,0.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(229,231,235,0.8);
+    }
+    .nav{
+      max-width: var(--max);
+      margin:0 auto;
+      padding: 14px var(--pad);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 0;
+    }
+    .mark{
+      width: 36px; height: 36px;
+      border-radius: 14px;
+      background: var(--navy-900);
+      display:grid;
+      place-items:center;
+      box-shadow: 0 10px 24px rgba(11,31,42,0.25);
+      flex: 0 0 auto;
+    }
+    .brandname{
+      font-family: var(--font-head);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+    .brandname span{ color: var(--teal-600); }
+    .navlinks{
+      display:flex;
+      gap: 8px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .navlinks a{
+      font-size: 12px;
+      text-decoration:none;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .navlinks a:hover{
+      background: rgba(14,110,124,0.08);
+      border-color: rgba(14,110,124,0.18);
+      color: var(--ink);
+    }
+    @media (max-width: 980px){ .navlinks{ display:none; } }
+
+    .jump{
+      display:flex; align-items:center; gap: 10px;
+    }
+    .select{
+      appearance:none;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+      cursor:pointer;
+    }
+    .select:focus{ outline:none; box-shadow: var(--focus); border-color: rgba(14,110,124,0.35); }
+
+    /* ===== Main ===== */
+    main{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px var(--pad) 60px;
+    }
+
+    /* ===== Hero ===== */
+    .hero{
+      border-radius: var(--r-xl);
+      border: 1px solid rgba(229,231,235,0.9);
+      overflow:hidden;
+      box-shadow: var(--sh-hero);
+      background: var(--navy-900);
+      color: rgba(255,255,255,0.92);
+      position:relative;
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:-40%;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(14,110,124,0.25), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(182,242,0,0.15), transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(255,255,255,0.10), transparent 55%);
+      transform: rotate(8deg);
+      pointer-events:none;
+    }
+    .heroInner{
+      position:relative;
+      padding: clamp(18px, 3.2vw, 30px);
+      display:grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+    }
+    @media (max-width: 980px){ .heroInner{ grid-template-columns: 1fr; } }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+      width: fit-content;
+    }
+    .kicker .dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      background: var(--accent-lime);
+      box-shadow: 0 0 0 4px rgba(182,242,0,0.16);
+    }
+    h1{
+      margin: 14px 0 10px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      font-size: clamp(28px, 3.2vw, 44px);
+    }
+    .sub{
+      margin:0;
+      color: rgba(255,255,255,0.78);
+      font-size: 14px;
+      max-width: 78ch;
+    }
+
+    /* Token cards */
+    .tokenStack{
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+      justify-content:center;
+    }
+    .tokenCard{
+      border-radius: var(--r-lg);
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      overflow:hidden;
+    }
+    .tokenCard .head{
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 10px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.80);
+    }
+    .tokenCard .body{
+      padding: 12px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .chip{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(0,0,0,0.14);
+      border-radius: 16px;
+      padding: 10px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.88);
+    }
+    .sw{
+      width: 34px; height: 34px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.18);
+      flex: 0 0 auto;
+    }
+    .code{
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.95;
+    }
+
+    /* ===== Sections ===== */
+    section{ margin-top: 28px; }
+    .sectionHead{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .sectionHead h2{
+      margin:0;
+      font-family: var(--font-head);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: clamp(18px, 2.1vw, 26px);
+      line-height:1.12;
+    }
+    .sectionHead p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 78ch;
+    }
+
+    .panel{
+      border-radius: var(--r-xl);
+      border: 1px solid var(--border);
+      background: var(--paper);
+      box-shadow: var(--sh-panel);
+      overflow:hidden;
+    }
+    .panel .pHead{
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--paper-2);
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap:wrap;
+      align-items:flex-end;
+    }
+    .label{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(14,110,124,0.18);
+      background: rgba(14,110,124,0.10);
+      color: var(--navy-900);
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .pTitle{ display:flex; flex-direction:column; gap: 6px; min-width: 280px; }
+    .pTitle h3{
+      margin:0;
+      font-family: var(--font-head);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 18px;
+      line-height:1.15;
+    }
+    .pTitle span{
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .pBody{ padding: 16px; }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,0.10);
+      background: rgba(255,255,255,0.85);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      width: fit-content;
+      white-space: nowrap;
+    }
+    .tag .tDot{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--teal-600);
+      box-shadow: 0 0 0 3px rgba(14,110,124,0.16);
+    }
+
+    .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid3{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .grid4{ display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+    @media (max-width: 980px){ .grid2,.grid3,.grid4{ grid-template-columns: 1fr; } }
+
+    /* Swatches */
+    .swatch{
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      overflow:hidden;
+      background: var(--paper);
+      box-shadow: var(--sh-card);
+    }
+    .swatch .color{ height: 70px; }
+    .swatch .meta{
+      padding: 12px;
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      align-items:flex-start;
+    }
+    .swatch .name{ font-weight: 800; font-size: 13px; letter-spacing:-0.01em; }
+    .swatch .use{ margin-top:4px; color: var(--muted); font-size: 12px; line-height:1.4; }
+    .mono{ font-family: var(--font-mono); font-size: 12px; }
+
+    pre{
+      margin:0;
+      padding: 12px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      overflow:auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    /* ===== Components ===== */
+    .btn{
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 11px 14px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      font-weight: 800;
+      cursor:pointer;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.06);
+      transition: transform var(--t-fast) var(--ease),
+                  box-shadow var(--t-med) var(--ease),
+                  background var(--t-med) var(--ease),
+                  border-color var(--t-med) var(--ease);
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(15,23,42,0.10);
+      border-color: rgba(14,110,124,0.20);
+    }
+    .btn:active{ transform: translateY(0); }
+    .btn:focus{ outline:none; box-shadow: var(--focus), 0 14px 30px rgba(15,23,42,0.10); border-color: rgba(14,110,124,0.35); }
+
+    .btn.primary{
+      background: var(--teal-600);
+      border-color: rgba(14,110,124,0.35);
+      color: white;
+      box-shadow: 0 16px 38px rgba(14,110,124,0.18);
+    }
+    .btn.primary:hover{
+      background: #0B5C67; /* slight darken */
+      box-shadow: 0 20px 44px rgba(14,110,124,0.22);
+    }
+    .btn.secondary{
+      background: var(--paper);
+      border-color: var(--border);
+      box-shadow:none;
+    }
+    .btn.secondary:hover{
+      background: var(--paper-2);
+      box-shadow: 0 10px 24px rgba(15,23,42,0.08);
+    }
+    .btn.tertiary{
+      background: transparent;
+      border-color: transparent;
+      color: var(--teal-600);
+      box-shadow:none;
+      padding: 8px 10px;
+    }
+    .btn.tertiary:hover{
+      background: rgba(14,110,124,0.08);
+      border-color: rgba(14,110,124,0.14);
+    }
+
+    /* Inputs */
+    .field{ display:flex; flex-direction:column; gap: 6px; }
+    .field label{ font-size: 12px; font-weight: 800; color: var(--ink); }
+    .input{
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 12px 12px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      outline:none;
+      transition: box-shadow var(--t-med) var(--ease), border-color var(--t-med) var(--ease);
+    }
+    .input:focus{
+      box-shadow: var(--focus);
+      border-color: rgba(14,110,124,0.35);
+    }
+    .hint{ font-size: 12px; color: var(--muted); line-height:1.4; }
+
+    /* Cards */
+    .card{
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      box-shadow: var(--sh-card);
+      padding: 14px;
+    }
+    .card strong{ display:block; font-size: 13px; }
+    .card p{ margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+    /* Status pills */
+    .status{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      border: 1px solid rgba(15,23,42,0.10);
+      background: var(--paper);
+      width: fit-content;
+      white-space: nowrap;
+    }
+    .status i{ width:8px; height:8px; border-radius:999px; display:inline-block; }
+    .ok i{ background: var(--success); box-shadow: 0 0 0 3px rgba(22,163,74,0.14); }
+    .warn i{ background: var(--warning); box-shadow: 0 0 0 3px rgba(245,158,11,0.16); }
+    .bad i{ background: var(--danger); box-shadow: 0 0 0 3px rgba(220,38,38,0.14); }
+    .info i{ background: var(--info); box-shadow: 0 0 0 3px rgba(37,99,235,0.14); }
+
+    /* ===== Typography samples ===== */
+    .typeWrap{
+      border-radius: var(--r-xl);
+      border: 1px solid var(--border);
+      background: var(--paper);
+      box-shadow: var(--sh-panel);
+      overflow:hidden;
+    }
+    .typeWrap .top{
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--paper-2);
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap: 10px;
+      align-items:center;
+    }
+    .typeWrap .body{
+      padding: 16px;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .H1{ font-family: var(--font-head); font-weight: 700; letter-spacing:-0.03em; font-size: 46px; line-height:1.05; margin:0; }
+    .H2{ font-family: var(--font-head); font-weight: 700; letter-spacing:-0.02em; font-size: 30px; line-height:1.12; margin:0; }
+    .H3{ font-family: var(--font-head); font-weight: 600; letter-spacing:-0.02em; font-size: 20px; line-height:1.15; margin:0; }
+    .BodyLg{ font-family: var(--font-ui); font-weight: 400; font-size: 16px; line-height:1.55; margin:0; color: var(--muted); max-width: 82ch; }
+    .Body{ font-family: var(--font-ui); font-weight: 400; font-size: 14px; line-height:1.55; margin:0; color: var(--muted); max-width: 92ch; }
+    .Caption{ font-family: var(--font-ui); font-weight: 500; font-size: 12px; line-height:1.45; margin:0; color: var(--muted2); }
+    .MonoLine{ font-family: var(--font-mono); font-size: 12px; color: var(--ink); }
+
+    /* ===== Media boards ===== */
+    .mediaBoard{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 980px){ .mediaBoard{ grid-template-columns:1fr; } }
+
+    .media{
+      border-radius: var(--r-xl);
+      border: 1px solid var(--border);
+      background: var(--paper);
+      box-shadow: var(--sh-panel);
+      overflow:hidden;
+    }
+    .media .top{
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--paper-2);
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .media .body{
+      padding: 16px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+
+    .thumbGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px){ .thumbGrid{ grid-template-columns:1fr; } }
+
+    .thumb{
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid var(--border);
+      min-height: 140px;
+      position:relative;
+      background: var(--paper-2);
+    }
+    .thumb .img{
+      position:absolute; inset:0;
+      background-size:cover;
+      background-position:center;
+      transform: scale(1.02);
+      filter: saturate(1.03) contrast(1.03);
+    }
+    .thumb .overlay{
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.66));
+    }
+    .thumb .lbl{
+      position:absolute;
+      top: 10px; left: 10px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(0,0,0,0.24);
+      color: rgba(255,255,255,0.88);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      backdrop-filter: blur(8px);
+    }
+    .thumb .cap{
+      position:absolute;
+      left: 10px; right: 10px; bottom: 10px;
+      color: rgba(255,255,255,0.92);
+      display:flex;
+      flex-direction:column;
+      gap: 4px;
+    }
+    .thumb .cap strong{ font-size: 12px; }
+    .thumb .cap span{ font-size: 11px; opacity:0.85; line-height:1.35; }
+
+    .videoMock{
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid var(--border);
+      background: var(--paper-2);
+    }
+    .videoMock .screen{
+      height: 170px;
+      position:relative;
+      background:
+        linear-gradient(0deg, rgba(0,0,0,0.40), rgba(0,0,0,0.10)),
+        url("https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1400&q=70");
+      background-size: cover;
+      background-position:center;
+    }
+    .videoMock .screen .badge{
+      position:absolute;
+      top: 12px; left: 12px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(0,0,0,0.22);
+      color: rgba(255,255,255,0.86);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .videoMock .screen .play{
+      position:absolute; inset:0;
+      display:grid; place-items:center;
+    }
+    .videoMock .screen .circle{
+      width: 54px; height: 54px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(0,0,0,0.22);
+      display:grid; place-items:center;
+      backdrop-filter: blur(10px);
+    }
+    .videoMock .meta{
+      padding: 12px;
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+    }
+    .videoMock .meta strong{ font-size: 13px; }
+    .videoMock .meta span{ font-size: 12px; color: var(--muted); line-height:1.45; }
+
+    /* Voice blocks */
+    .voice{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 980px){ .voice{ grid-template-columns:1fr; } }
+
+    .doDont{
+      border-radius: var(--r-xl);
+      border: 1px solid var(--border);
+      background: var(--paper);
+      box-shadow: var(--sh-panel);
+      overflow:hidden;
+    }
+    .doDont .top{
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--paper-2);
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      align-items:center;
+    }
+    .doDont .body{
+      padding: 16px;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .bullet{
+      padding: 12px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+    }
+    .bullet .ic{
+      width: 30px; height: 30px;
+      border-radius: 12px;
+      background: rgba(14,110,124,0.10);
+      border: 1px solid rgba(14,110,124,0.18);
+      display:grid; place-items:center;
+      color: var(--teal-600);
+      flex: 0 0 auto;
+      font-weight: 900;
+      font-family: var(--font-ui);
+    }
+    .bullet strong{ font-size: 13px; display:block; }
+    .bullet span{ font-size: 12px; color: var(--muted); line-height:1.45; display:block; margin-top:3px; }
+
+
+    /* ===== Report (Strategy) ===== */
+    .reportTop{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 12px;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){ .reportTop{ grid-template-columns:1fr; } }
+
+    .reportPre{
+      margin: 0;
+      padding: 14px 14px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      border-radius: 14px;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .reportNote{
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .kpiGrid{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    @media (max-width: 980px){ .kpiGrid{ grid-template-columns:1fr; } }
+    .kpi{
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      box-shadow: var(--sh-card);
+      padding: 14px;
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+    }
+    .kpi .num{
+      font-family: var(--font-head);
+      font-weight: 700;
+      letter-spacing:-0.02em;
+      font-size: 20px;
+      color: var(--navy-900);
+      line-height:1.1;
+    }
+    .kpi .cap{ color: var(--muted); font-size: 12px; line-height:1.45; }
+    .keyFindings{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+    }
+    @media (max-width: 980px){ .keyFindings{ grid-template-columns:1fr; } }
+    .kf{
+      border-radius: 18px;
+      border: 1px solid rgba(14,110,124,0.16);
+      background: rgba(14,110,124,0.06);
+      padding: 14px;
+      display:flex;
+      gap: 12px;
+      align-items:flex-start;
+    }
+    .kf .ic{
+      width: 34px; height: 34px;
+      border-radius: 14px;
+      background: rgba(14,110,124,0.10);
+      border: 1px solid rgba(14,110,124,0.18);
+      display:grid; place-items:center;
+      color: var(--teal-600);
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+    .kf strong{ display:block; font-size: 13px; }
+    .kf p{ margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height:1.45; }
+    .details{
+      border-radius: var(--r-xl);
+      border: 1px solid var(--border);
+      background: var(--paper);
+      box-shadow: var(--sh-panel);
+      overflow:hidden;
+    }
+    details{ border-top: 1px solid var(--border); }
+    details:first-of-type{ border-top: none; }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding: 14px 16px;
+      background: var(--paper-2);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 10px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      letter-spacing:-0.02em;
+      font-size: 16px;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .chev{
+      width: 28px; height: 28px;
+      border-radius: 12px;
+      border: 1px solid rgba(15,23,42,0.10);
+      background: rgba(255,255,255,0.9);
+      display:grid; place-items:center;
+      color: var(--teal-600);
+      flex: 0 0 auto;
+      transition: transform var(--t-med) var(--ease);
+    }
+    details[open] .chev{ transform: rotate(180deg); }
+    .dBody{ padding: 16px; }
+    .bullets{ margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height:1.6; }
+    .bullets li{ margin: 6px 0; }
+    .miniNote{
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 18px;
+      border: 1px dashed rgba(14,110,124,0.25);
+      background: rgba(14,110,124,0.04);
+      color: var(--muted);
+      font-size: 12px;
+      line-height:1.5;
+    }
+    footer{
+      margin-top: 28px;
+      border-top: 1px solid var(--border);
+      background: var(--paper-2);
+    }
+    footer .inner{
+      max-width: var(--max);
+      margin:0 auto;
+      padding: 18px var(--pad);
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap:wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    footer a{ color: var(--teal-600); font-weight: 900; text-decoration:none; }
+    footer a:hover{ text-decoration:underline; }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <!-- simple "governance grid" mark -->
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="6" height="6" rx="2" fill="rgba(255,255,255,0.25)"/>
+          <rect x="10" y="3" width="6" height="6" rx="2" fill="rgba(255,255,255,0.25)"/>
+          <rect x="3" y="10" width="6" height="6" rx="2" fill="rgba(255,255,255,0.25)"/>
+          <rect x="10" y="10" width="6" height="6" rx="2" fill="#B6F200"/>
+        </svg>
+      </div>
+      <div class="brandname">Data <span>Governance</span> Course • Style Guide</div>
+    </div>
+
+    <nav class="navlinks" aria-label="Sections">
+      <a href="#brand">Brand</a>
+      <a href="#colors">Colors</a>
+      <a href="#tokens">Tokens</a>
+      <a href="#type">Typography</a>
+      <a href="#components">Components</a>
+      <a href="#imagery">Imagery</a>
+      <a href="#video">Video</a>
+      <a href="#motion">Motion</a>
+      <a href="#voice">Voice</a>
+      <a href="#report">Report</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" aria-label="Header">
+    <div class="heroInner">
+      <div>
+        <div class="kicker"><span class="dot"></span> Internal Brand Kit • Credible • Practical • Modern</div>
+        <h1>Data Governance Course Style Guide</h1>
+        <p class="sub">
+          A complete system for colors, typography, UI components, imagery, video, motion, and voice.
+          Designed to feel authoritative without looking generic.
+        </p>
+      </div>
+
+      <div class="tokenStack">
+        <div class="tokenCard">
+          <div class="head">
+            <strong style="font-family:var(--font-head); letter-spacing:-0.02em;">Core Palette</strong>
+            <span style="opacity:.86;">Copy-ready</span>
+          </div>
+          <div class="body">
+            <div class="chip">
+              <div class="sw" style="background:var(--navy-900)"></div>
+              <div>
+                <div style="font-weight:900;">Primary (Navy)</div>
+                <div class="code">#0B1F2A</div>
+              </div>
+            </div>
+            <div class="chip">
+              <div class="sw" style="background:var(--teal-600)"></div>
+              <div>
+                <div style="font-weight:900;">Action (Teal)</div>
+                <div class="code">#0E6E7C</div>
+              </div>
+            </div>
+            <div class="chip">
+              <div class="sw" style="background:var(--paper-2); border-color:rgba(255,255,255,0.26)"></div>
+              <div>
+                <div style="font-weight:900;">Background</div>
+                <div class="code">#F7F8FA</div>
+              </div>
+            </div>
+            <div class="chip">
+              <div class="sw" style="background:var(--accent-lime)"></div>
+              <div>
+                <div style="font-weight:900;">Highlight (Lime)</div>
+                <div class="code">#B6F200 (sparingly)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tokenCard">
+          <div class="head">
+            <strong style="font-family:var(--font-head); letter-spacing:-0.02em;">Typography</strong>
+            <span style="opacity:.86;">Final</span>
+          </div>
+          <div class="body">
+            <div class="chip">
+              <div class="sw" style="background:rgba(255,255,255,0.10)"></div>
+              <div>
+                <div style="font-weight:900;">Headlines</div>
+                <div class="code">Space Grotesk 600–700</div>
+              </div>
+            </div>
+            <div class="chip">
+              <div class="sw" style="background:rgba(255,255,255,0.10)"></div>
+              <div>
+                <div style="font-weight:900;">UI / Body</div>
+                <div class="code">Inter 400–700</div>
+              </div>
+            </div>
+            <div class="chip">
+              <div class="sw" style="background:rgba(255,255,255,0.10)"></div>
+              <div>
+                <div style="font-weight:900;">Code</div>
+                <div class="code">JetBrains Mono 12–13px</div>
+              </div>
+            </div>
+            <div class="chip">
+              <div class="sw" style="background:rgba(255,255,255,0.10)"></div>
+              <div>
+                <div style="font-weight:900;">Min body size</div>
+                <div class="code">16px, line-height 1.5+</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /tokenStack -->
+    </div>
+  </section>
+
+  <!-- BRAND -->
+  <section id="brand">
+    <div class="sectionHead">
+      <div>
+        <h2>Brand Positioning</h2>
+        <p>Signal credibility and operational rigor. Clear, specific, practitioner-first.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="pHead">
+        <div class="pTitle">
+          <span class="label">Brand</span>
+          <h3>Feel + archetype</h3>
+          <span>Authoritative, practical, modern — not generic SaaS, not playful.</span>
+        </div>
+        <div class="tag"><span class="tDot"></span> “Operator-grade learning”</div>
+      </div>
+      <div class="pBody">
+        <div class="grid3">
+          <div class="card">
+            <strong>Core promise</strong>
+            <p>Governance that works in real organizations — with templates, artifacts, and clear learning paths.</p>
+          </div>
+          <div class="card">
+            <strong>Personality</strong>
+            <p>Confident, calm, structured. Avoid buzzwords and “marketing fog.”</p>
+          </div>
+          <div class="card">
+            <strong>Visual energy</strong>
+            <p>Neutral-heavy UI, navy anchors, teal actions, lime only for small proof moments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLORS -->
+  <section id="colors">
+    <div class="sectionHead">
+      <div>
+        <h2>Color System</h2>
+        <p>Enterprise trust without default-blue. High contrast, accessible, and restrained.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="pHead">
+        <div class="pTitle">
+          <span class="label">Colors</span>
+          <h3>Brand + neutrals + status</h3>
+          <span>Rule: teal is for action; lime is highlight-only; backgrounds stay crisp.</span>
+        </div>
+        <div class="tag"><span class="tDot"></span> Accent ≤ 10%</div>
+      </div>
+
+      <div class="pBody">
+        <div class="grid4">
+          <div class="swatch">
+            <div class="color" style="background:var(--navy-900)"></div>
+            <div class="meta">
+              <div>
+                <div class="name">Primary — Navy</div>
+                <div class="use">Hero, nav, serious anchors, section headers on dark.</div>
+              </div>
+              <div class="mono">#0B1F2A</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="color" style="background:var(--teal-600)"></div>
+            <div class="meta">
+              <div>
+                <div class="name">Action — Teal</div>
+                <div class="use">Primary CTA, links, focus rings, selected states.</div>
+              </div>
+              <div class="mono">#0E6E7C</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="color" style="background:var(--paper-2)"></div>
+            <div class="meta">
+              <div>
+                <div class="name">Background — Paper 2</div>
+                <div class="use">Main page background, panel headers, tables.</div>
+              </div>
+              <div class="mono">#F7F8FA</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="color" style="background:var(--paper)"></div>
+            <div class="meta">
+              <div>
+                <div class="name">Surface — White</div>
+                <div class="use">Cards, content blocks, forms, modals.</div>
+              </div>
+              <div class="mono">#FFFFFF</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="color" style="background:var(--ink)"></div>
+            <div class="meta">
+              <div>
+                <div class="name">Ink — Text</div>
+                <div class="use">Primary text, headings, UI labels.</div>
+              </div>
+              <div class="mono">#0F172A</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="color" style="background:var(--muted)"></div>
+            <div class="meta">
+              <div>
+                <div class="name">Muted</div>
+                <div class="use">Descriptions, helper text, metadata.</div>
+              </div>
+              <div class="mono">#475569</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="color" style="background:var(--border)"></div>
+            <div class="meta">
+              <div>
+                <div class="name">Border</div>
+                <div class="use">1px default stroke for components & separators.</div>
+              </div>
+              <div class="mono">#E5E7EB</div>
+            </div>
+          </div>
+
+          <div class="swatch">
+            <div class="color" style="background:var(--accent-lime)"></div>
+            <div class="meta">
+              <div>
+                <div class="name">Highlight — Lime</div>
+                <div class="use">Badges, verified markers, small KPI accents only.</div>
+              </div>
+              <div class="mono">#B6F200</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:14px;">
+          <pre>/* Copy/paste tokens */
+--navy-900: #0B1F2A;
+--teal-600: #0E6E7C;
+--paper:    #FFFFFF;
+--paper-2:  #F7F8FA;
+--ink:      #0F172A;
+--muted:    #475569;
+--muted2:   #64748B;
+--border:   #E5E7EB;
+--accent-lime:#B6F200; /* highlight only */</pre>
+
+          <pre>/* Contrast rules */
+- Body text: --ink on white/paper-2
+- CTA: white on --teal-600
+- Links: --teal-600 (underline on hover)
+- Lime: avoid as text on light backgrounds; use as small fills/icons only</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOKENS -->
+  <section id="tokens">
+    <div class="sectionHead">
+      <div>
+        <h2>Layout + Tokens</h2>
+        <p>Reusable templates, clear hierarchy, generous whitespace, crisp alignment.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="pHead">
+        <div class="pTitle">
+          <span class="label">Tokens</span>
+          <h3>Borders, radius, shadows, spacing</h3>
+          <span>Keep borders thin and shadows realistic. Avoid glow effects.</span>
+        </div>
+        <div class="tag"><span class="tDot"></span> 1px borders</div>
+      </div>
+
+      <div class="pBody">
+        <div class="grid3">
+          <div class="card">
+            <strong>Border rules</strong>
+            <p>Default: 1px <span class="mono">#E5E7EB</span><br>Dividers: same border at 60–80% opacity.</p>
+          </div>
+          <div class="card">
+            <strong>Radius scale</strong>
+            <p>Sections: 28px • Panels: 20px • Inputs/Buttons: 12px • Pills: 999px</p>
+          </div>
+          <div class="card">
+            <strong>Shadows</strong>
+            <p>Cards: soft • Panels: medium • Hero/Modal: deep. No neon/blur glows.</p>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:12px;">
+          <pre>/* Spacing recommendations */
+Max width: 1200px
+Page padding: 24px desktop / 16px mobile
+Section spacing: 56–72px
+Card padding: 18–22px
+Row gaps: 10–14px</pre>
+
+          <pre>/* Shadows (final) */
+Card:  0 10px 30px rgba(15,23,42,0.08)
+Panel: 0 14px 40px rgba(15,23,42,0.10)
+Hero:  0 20px 60px rgba(15,23,42,0.14)</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TYPOGRAPHY -->
+  <section id="type">
+    <div class="sectionHead">
+      <div>
+        <h2>Typography</h2>
+        <p>Modern headings + ultra-readable body. Minimum body size is 16px.</p>
+      </div>
+    </div>
+
+    <div class="typeWrap">
+      <div class="top">
+        <div class="tag"><span class="tDot"></span> Space Grotesk (Head) + Inter (UI/Body)</div>
+        <div class="mono">Rule: slightly negative letter-spacing on headings</div>
+      </div>
+      <div class="body">
+        <p class="H1">H1 — Space Grotesk 700 / -0.03em</p>
+        <p class="BodyLg">Body Large — Inter 16px minimum. Use for section intros and key explanations.</p>
+
+        <p class="H2">H2 — Space Grotesk 700 / -0.02em</p>
+        <p class="Body">Body — Inter 14–16px. Use for paragraphs, feature blurbs, and descriptions.</p>
+
+        <p class="H3">H3 — Space Grotesk 600 / -0.02em</p>
+        <p class="Caption">Caption — Inter 12px. Use for metadata, hints, timestamps, and labels.</p>
+
+        <p class="MonoLine">Mono — JetBrains Mono. Use for tokens, code blocks, and governance templates naming.</p>
+
+        <div class="grid2" style="margin-top:6px;">
+          <pre>/* Type scale (final)
+H1: 44–56px, lh 1.05, ls -0.03em
+H2: 28–34px, lh 1.15, ls -0.02em
+H3: 20–24px, lh 1.2,  ls -0.02em
+Body: 16px min, lh 1.55
+UI labels/buttons: 13–14px, weight 600–700</pre>
+
+          <pre>/* Where to use which */
+- Marketing page headings: Space Grotesk
+- UI labels, buttons, forms: Inter 600–700
+- Course lesson text: Inter 400 at 16–18px
+- Numbers/KPIs: Inter 700 + tabular-nums
+- Code/examples: JetBrains Mono 12–13px</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section id="components">
+    <div class="sectionHead">
+      <div>
+        <h2>Components</h2>
+        <p>Exact button, input, card, badge styles and states (hover/focus included).</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="pHead">
+        <div class="pTitle">
+          <span class="label">UI</span>
+          <h3>Buttons, fields, cards, statuses</h3>
+          <span>Primary actions always teal. Secondary is neutral. Lime is highlight-only.</span>
+        </div>
+        <div class="tag"><span class="tDot"></span> Teal = action</div>
+      </div>
+      <div class="pBody">
+        <div class="grid3">
+          <div class="card">
+            <strong>Buttons</strong>
+            <p>Primary = teal. Secondary = neutral. Tertiary = link-style.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+              <button class="btn primary" type="button">Primary CTA</button>
+              <button class="btn secondary" type="button">Secondary</button>
+              <button class="btn tertiary" type="button">Tertiary link</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <strong>Inputs</strong>
+            <p>44px height, 1px border, teal focus ring. Calm error states.</p>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+              <div class="field">
+                <label>Field label</label>
+                <input class="input" placeholder="Type here..." />
+                <div class="hint">Helper text goes here (short, specific).</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <strong>Status pills</strong>
+            <p>Use for validations, risk states, and system messaging.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+              <span class="status ok"><i></i> Verified</span>
+              <span class="status info"><i></i> In review</span>
+              <span class="status warn"><i></i> At risk</span>
+              <span class="status bad"><i></i> Needs action</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:12px;">
+          <pre>/* Primary button (final)
+bg: #0E6E7C
+text: #fff
+radius: 12px
+height: 44px
+hover: #0B5C67
+focus: 0 0 0 4px rgba(14,110,124,0.20)</pre>
+
+          <pre>/* Input (final)
+height: 44px
+border: 1px solid #E5E7EB
+focus border: rgba(14,110,124,0.35)
+focus ring: rgba(14,110,124,0.20)
+radius: 12px</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMAGERY -->
+  <section id="imagery">
+    <div class="sectionHead">
+      <div>
+        <h2>Imagery Style</h2>
+        <p>Prefer real governance work + diagrams + template artifacts. Avoid abstract “data waves.”</p>
+      </div>
+    </div>
+
+    <div class="mediaBoard">
+      <div class="media">
+        <div class="top">
+          <div class="tag"><span class="tDot"></span> Photography direction</div>
+          <span class="mono">Rule: real > stocky</span>
+        </div>
+        <div class="body">
+          <div class="thumbGrid">
+            <div class="thumb">
+              <div class="img" style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=70');"></div>
+              <div class="overlay"></div>
+              <div class="lbl">Workshop</div>
+              <div class="cap"><strong>Governance in action</strong><span>Whiteboards, councils, policies, decisions.</span></div>
+            </div>
+            <div class="thumb">
+              <div class="img" style="background-image:url('https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1400&q=70');"></div>
+              <div class="overlay"></div>
+              <div class="lbl">Enterprise</div>
+              <div class="cap"><strong>Professional settings</strong><span>Diverse, credible, uncluttered environments.</span></div>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="card">
+              <strong>What to show</strong>
+              <p>Operating models • RACI • lifecycle flows • councils • stewardship work • template previews.</p>
+            </div>
+            <div class="card">
+              <strong>Color treatment</strong>
+              <p>True-to-life, crisp whites, avoid beige filters. Keep brand overlays subtle and minimal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="media">
+        <div class="top">
+          <div class="tag"><span class="tDot"></span> Diagrams & artifacts</div>
+          <span class="mono">Rule: thin-line</span>
+        </div>
+        <div class="body">
+          <div class="thumbGrid">
+            <div class="thumb" style="background:var(--paper-2)">
+              <div class="img" style="background-image:linear-gradient(135deg, rgba(14,110,124,0.18), rgba(11,31,42,0.10));"></div>
+              <div class="overlay" style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.35))"></div>
+              <div class="lbl">Diagram</div>
+              <div class="cap"><strong>Operating model visuals</strong><span>2-tone neutrals + teal accents.</span></div>
+            </div>
+            <div class="thumb" style="background:var(--paper-2)">
+              <div class="img" style="background-image:linear-gradient(135deg, rgba(182,242,0,0.16), rgba(14,110,124,0.10));"></div>
+              <div class="overlay" style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.35))"></div>
+              <div class="lbl">Template</div>
+              <div class="cap"><strong>Artifact previews</strong><span>Charter, policy pack, glossary, KPI dashboard.</span></div>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="card">
+              <strong>Illustration style</strong>
+              <p>Outlined icons, consistent stroke, simple geometry, restrained accent usage.</p>
+            </div>
+            <div class="card">
+              <strong>Don’t do</strong>
+              <p>Random abstract gradients, neon graphs, busy backgrounds, “crypto-style” visuals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="video">
+    <div class="sectionHead">
+      <div>
+        <h2>Video Style</h2>
+        <p>Captions + transcripts by default. Calm edits. UI-first walkthroughs plus one credibility explainer.</p>
+      </div>
+    </div>
+
+    <div class="mediaBoard">
+      <div class="media">
+        <div class="top">
+          <div class="tag"><span class="tDot"></span> Credibility explainer</div>
+          <span class="mono">60–90s</span>
+        </div>
+        <div class="body">
+          <div class="videoMock">
+            <div class="screen">
+              <div class="badge">Explainer (replace)</div>
+              <div class="play">
+                <div class="circle" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 18V6l10 6-10 6Z" fill="rgba(255,255,255,0.92)"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="meta">
+              <strong>Overlay style</strong>
+              <span>Lower-third: navy at ~80% opacity, text in Inter 600/700, teal underline accent. No glitch effects.</span>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="card">
+              <strong>Must include</strong>
+              <p>Captions, transcript link, clear structure: problem → framework → artifacts → outcomes.</p>
+            </div>
+            <div class="card">
+              <strong>What to avoid</strong>
+              <p>Overly hype music, rapid zoom shakes, neon UI tints over footage.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="media">
+        <div class="top">
+          <div class="tag"><span class="tDot"></span> Microlearning + UI loops</div>
+          <span class="mono">6–20s loops</span>
+        </div>
+        <div class="body">
+          <div class="videoMock">
+            <div class="screen" style="
+              background:
+                linear-gradient(0deg, rgba(0,0,0,0.45), rgba(0,0,0,0.10)),
+                url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=70');
+              background-size:cover; background-position:center;">
+              <div class="badge">UI walkthrough</div>
+              <div class="play">
+                <div class="circle" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 18V6l10 6-10 6Z" fill="rgba(255,255,255,0.92)"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="meta">
+              <strong>What to show</strong>
+              <span>Progress • quizzes • capstone upload • certificate issuance • artifact downloads.</span>
+            </div>
+          </div>
+
+          <div class="grid2">
+            <div class="card">
+              <strong>Aspect ratios</strong>
+              <p>Website: 16:9 or 21:9 • Social: 9:16 • Course module: 16:9.</p>
+            </div>
+            <div class="card">
+              <strong>Editing rules</strong>
+              <p>Subtle pans/zooms (2–4%), clean cuts, consistent lower-thirds, calm pacing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTION -->
+  <section id="motion">
+    <div class="sectionHead">
+      <div>
+        <h2>Motion & Interaction</h2>
+        <p>Calm, purposeful motion. No bounce easing. Hover lift is 1–2px max.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="pHead">
+        <div class="pTitle">
+          <span class="label">Motion</span>
+          <h3>Timing + easing</h3>
+          <span>Use one easing curve everywhere for consistency.</span>
+        </div>
+        <div class="tag"><span class="tDot"></span> No bounce</div>
+      </div>
+      <div class="pBody">
+        <div class="grid2">
+          <pre>/* Motion tokens (final)
+Easing: cubic-bezier(.2,.8,.2,1)
+
+Hover (buttons/cards): 140ms
+Panels/accordions:     220ms
+Modals/transitions:    360ms
+
+Hover lift: 1px
+Focus ring: 4px teal halo</pre>
+
+          <div class="grid3">
+            <div class="card">
+              <strong>Loading</strong>
+              <p>Prefer skeleton loaders over spinners for content blocks.</p>
+            </div>
+            <div class="card">
+              <strong>Alerts</strong>
+              <p>Slide/fade in gently, auto-dismiss 4–6s, keep copy short.</p>
+            </div>
+            <div class="card">
+              <strong>Microinteractions</strong>
+              <p>Small border + shadow change; avoid dramatic transforms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICE -->
+  <section id="voice">
+    <div class="sectionHead">
+      <div>
+        <h2>Voice & Tone</h2>
+        <p>Confident and specific. Define terms once. Avoid buzzwords. Always point to artifacts and outcomes.</p>
+      </div>
+    </div>
+
+    <div class="voice">
+      <div class="doDont">
+        <div class="top">
+          <div class="tag"><span class="tDot"></span> DO</div>
+          <span class="mono">Operator tone</span>
+        </div>
+        <div class="body">
+          <div class="bullet">
+            <div class="ic">✓</div>
+            <div>
+              <strong>Be specific</strong>
+              <span>“Download the governance charter template.”</span>
+            </div>
+          </div>
+          <div class="bullet">
+            <div class="ic">✓</div>
+            <div>
+              <strong>Use practitioner language</strong>
+              <span>“Define stewardship roles, decision rights, and KPIs.”</span>
+            </div>
+          </div>
+          <div class="bullet">
+            <div class="ic">✓</div>
+            <div>
+              <strong>Prove outcomes</strong>
+              <span>“Complete the capstone to earn your badge.”</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="doDont">
+        <div class="top">
+          <div class="tag"><span class="tDot"></span> DON’T</div>
+          <span class="mono">Avoid buzzwords</span>
+        </div>
+        <div class="body">
+          <div class="bullet">
+            <div class="ic">×</div>
+            <div>
+              <strong>Don’t sound vague</strong>
+              <span>Avoid “unlock value” without showing artifacts and steps.</span>
+            </div>
+          </div>
+          <div class="bullet">
+            <div class="ic">×</div>
+            <div>
+              <strong>Don’t over-jargon</strong>
+              <span>If you must use a term, define it once then reuse consistently.</span>
+            </div>
+          </div>
+          <div class="bullet">
+            <div class="ic">×</div>
+            <div>
+              <strong>Don’t be hypey</strong>
+              <span>Avoid “game-changing,” “revolutionary,” “next-gen” as defaults.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:12px;">
+      <div class="pHead">
+        <div class="pTitle">
+          <span class="label">Microcopy</span>
+          <h3>Approved UI copy patterns</h3>
+          <span>Short, calm, operational. Use these as templates.</span>
+        </div>
+        <div class="tag"><span class="tDot"></span> Clear + direct</div>
+      </div>
+      <div class="pBody">
+        <div class="grid2">
+          <pre>Buttons:
+- Download syllabus
+- Start preview
+- Submit capstone
+- Issue certificate
+- Request academic pricing
+- Book demo
+
+Tooltips:
+- “This template is editable. Save your version to your workspace.”
+- “Complete the quiz to unlock the badge criteria.”</pre>
+
+          <pre>Empty states:
+- “No capstone submitted yet. Upload your charter draft to get feedback.”
+- “No templates saved yet. Add your first artifact to start.”
+
+Alerts:
+- “Saved.”
+- “Capstone submitted.”
+- “Certificate generated.”</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report">
+    <div class="sectionHead">
+      <div>
+        <h2>Strategy Report</h2>
+        <p>One-page, styled summary of the “Data Governance Course Website Strategy, Competitive Benchmarking, and Design Recommendations” report.</p>
+      </div>
+    </div>
+
+    <div class="reportTop">
+      <div class="panel">
+        <div class="pHead">
+          <div class="pTitle">
+            <span class="label">Key Findings</span>
+            <h3>What matters most (and why)</h3>
+            <span>Use this section to brief stakeholders fast before diving into details.</span>
+          </div>
+          <div class="tag"><span class="tDot"></span> Multi-motion + Credibility</div>
+        </div>
+        <div class="pBody">
+          <div class="keyFindings">
+            <div class="kf">
+              <div class="ic">1</div>
+              <div>
+                <strong>Design for three buying motions</strong>
+                <p>One curriculum backbone, but separate funnels for <b>Universities</b>, <b>Organizations</b>, and <b>Individuals</b> with distinct CTAs, pricing mechanics, and procurement needs.</p>
+              </div>
+            </div>
+            <div class="kf">
+              <div class="ic">2</div>
+              <div>
+                <strong>Fix SEO crawlability early</strong>
+                <p>If marketing pages depend on client-side JS only, you’ll lose SEO + share previews. Add SSR/hybrid rendering or pre-render key pages.</p>
+              </div>
+            </div>
+            <div class="kf">
+              <div class="ic">3</div>
+              <div>
+                <strong>Credentials + badges are table stakes</strong>
+                <p>Competitors repeatedly use <b>certificates</b>, <b>digital badges</b>, and role credentials as the core conversion proof — not an afterthought.</p>
+              </div>
+            </div>
+            <div class="kf">
+              <div class="ic">4</div>
+              <div>
+                <strong>Role-based learning paths win adoption</strong>
+                <p>Organize content into role paths (Steward / Program Manager / Data Leader) and “badgeable” micro-units to drive completion.</p>
+              </div>
+            </div>
+            <div class="kf">
+              <div class="ic">5</div>
+              <div>
+                <strong>Different segments expect different integrations</strong>
+                <p>Universities: <b>LTI 1.3</b> (then SCORM). B2B: <b>SSO + SCIM</b> plus analytics and LMS/LXP connectors.</p>
+              </div>
+            </div>
+            <div class="kf">
+              <div class="ic">6</div>
+              <div>
+                <strong>Parallel payment motions</strong>
+                <p>Self-serve checkout for B2C/small teams, and invoice/PO + net terms for universities & larger B2B.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="miniNote">
+            <b>Source:</b> This page is formatted from the uploaded strategy report (PDF). Keep the UI “neutral + premium”: navy anchors, teal actions, lime highlights only.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="pHead">
+          <div class="pTitle">
+            <span class="label">Fast Numbers</span>
+            <h3>Market anchors to reference</h3>
+            <span>Use these to sanity-check your pricing + packaging.</span>
+          </div>
+          <button class="btn tertiary" type="button" onclick="document.getElementById('pricingDetail').scrollIntoView({behavior:'smooth'});">Jump to pricing ↓</button>
+        </div>
+        <div class="pBody">
+          <div class="kpiGrid">
+            <div class="kpi">
+              <div class="num">$300</div>
+              <div class="cap">Exam fee anchor (credential bodies).</div>
+            </div>
+            <div class="kpi">
+              <div class="num">$399 / seat / year</div>
+              <div class="cap">Common “teams” pricing anchor for broad learning platforms.</div>
+            </div>
+            <div class="kpi">
+              <div class="num">$2k–$3k</div>
+              <div class="cap">Instructor-led governance training anchor (short intensive).</div>
+            </div>
+          </div>
+
+          <div class="miniNote">
+            <b>Note:</b> These are competitive anchors referenced in the report; your positioning can price above “cheap marketplace” if you ship templates, capstones, and credible credential proof.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="details" style="margin-top:12px;">
+      <details open>
+        <summary>
+          Executive summary (what to build)
+          <span class="chev">⌄</span>
+        </summary>
+        <div class="dBody">
+          <ul class="bullets">
+            <li><b>Multi-motion website:</b> one brand + one product core, but three segment-specific funnels (Universities, B2B, B2C) with tailored messaging and CTAs.</li>
+            <li><b>SEO risk:</b> a “JS required” experience limits crawlability unless you add SSR/hybrid or pre-rendering for marketing pages.</li>
+            <li><b>Clear positioning:</b> “Vendor-neutral, implementation-grade governance” with templates + capstone artifacts as differentiation.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          Competitor landscape (what they do well)
+          <span class="chev">⌄</span>
+        </summary>
+        <div class="dBody">
+          <ul class="bullets">
+            <li><b>Credential bodies</b> monetize exams/training and win on legitimacy + transparency.</li>
+            <li><b>Vendor academies</b> win with role-based paths and product-aligned credentials; badges/micro-credentials drive activation.</li>
+            <li><b>MOOCs/skills libraries</b> normalize free trials, per-seat annual team pricing, and enterprise-ready integrations.</li>
+          </ul>
+          <div class="miniNote">
+            Practical takeaway: you can win in the whitespace between “tool-specific training” and “broad libraries” by shipping a practitioner operating model + templates + capstone artifacts.
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          Personas & decision criteria (who you’re selling to)
+          <span class="chev">⌄</span>
+        </summary>
+        <div class="dBody">
+          <div class="grid3">
+            <div class="card">
+              <strong>Universities</strong>
+              <p>Coalition sale (faculty/program owner, LMS admin, accessibility, procurement). Key criteria: LTI/SCORM, VPAT/WCAG, FERPA posture, invoicing + net terms.</p>
+            </div>
+            <div class="card">
+              <strong>Organizations (B2B)</strong>
+              <p>Outcome sale (CDO/governance lead + L&D + IT/security + procurement). Key criteria: SSO/SCIM, analytics, relevance to roles, procurement readiness.</p>
+            </div>
+            <div class="card">
+              <strong>Individuals (B2C)</strong>
+              <p>ROI + low-risk sale. Key criteria: price, time-to-complete, preview lesson, certificate value, tangible takeaways (templates/case studies).</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          Packaging & course architecture (how to structure the product)
+          <span class="chev">⌄</span>
+        </summary>
+        <div class="dBody">
+          <ul class="bullets">
+            <li><b>Modular curriculum</b> sold as self-paced, cohort-based, or licensed courseware.</li>
+            <li><b>Role-based paths</b>: Data Steward, Program Manager, Data Leader — each with a capstone artifact set.</li>
+            <li><b>Blended formats</b>: video + guided reading + quizzes, scenario case studies, artifact-producing labs, microlearning clips for badges.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          Platform requirements by segment (features to plan for)
+          <span class="chev">⌄</span>
+        </summary>
+        <div class="dBody">
+          <div class="grid2">
+            <div class="card">
+              <strong>Must-haves (all segments)</strong>
+              <p>Modular lessons + progress, quizzes/question banks, capstone submissions (artifact upload), certificates + digital badges.</p>
+            </div>
+            <div class="card">
+              <strong>Institutional add-ons</strong>
+              <p>Admin console + seat management, analytics dashboards, bulk licensing + invoice/PO, SSO/SCIM, LMS integrations (LTI-first for universities).</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details id="pricingDetail">
+        <summary>
+          Pricing anchors & tier examples (map to market norms)
+          <span class="chev">⌄</span>
+        </summary>
+        <div class="dBody">
+          <div class="grid3">
+            <div class="card">
+              <strong>B2C (example)</strong>
+              <p>Free preview → Foundations self-paced → Practitioner bundle → optional cohort bootcamp; add book bundle as a low-friction upsell.</p>
+            </div>
+            <div class="card">
+              <strong>B2B (example)</strong>
+              <p>Annual per-seat plans (teams) with minimum seats; Pro adds SSO/SCIM + advanced reporting; Enterprise adds integrations + custom cases + outcomes reviews.</p>
+            </div>
+            <div class="card">
+              <strong>University (example)</strong>
+              <p>Per-student/term courseware, department license, or campus license. Keep models predictable + procurement-friendly.</p>
+            </div>
+          </div>
+          <div class="miniNote">
+            Your pricing should reflect “implementation-grade governance” value density — templates + capstone deliverables justify pricing above cheap marketplace courses.
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          Site architecture & enrollment flows (what pages you need)
+          <span class="chev">⌄</span>
+        </summary>
+        <div class="dBody">
+          <ul class="bullets">
+            <li>Top nav should separate product discovery from buyer motion: <b>Courses</b>, <b>For Universities</b>, <b>For Organizations</b>, <b>Book</b>, <b>Resources</b>, <b>Pricing</b>, <b>About/Contact</b>.</li>
+            <li>Use three templates: Discovery (Home/Resources/Blog), Conversion (Course detail/Pricing), Procurement (Universities/Organizations with “procurement readiness” block).</li>
+            <li>Implement two parallel payment motions: <b>self-serve checkout</b> and <b>invoice/PO</b> with net terms and ACH/wire options.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          SEO & content strategy (how you get traffic)
+          <span class="chev">⌄</span>
+        </summary>
+        <div class="dBody">
+          <ul class="bullets">
+            <li>Pre-render/SSR marketing pages (Home, catalog, course detail, pricing, blog) for reliable crawl + previews.</li>
+            <li>Publish an XML sitemap and use course structured data where appropriate.</li>
+            <li>Build lead magnets: charter template, stewardship RACI, rollout plan, KPI pack, maturity self-assessment.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  
+    <div class="panel" style="margin-top:14px;">
+      <div class="pHead">
+        <div class="pTitle">
+          <span class="label">Full Text</span>
+          <h3>Complete report (for reading)</h3>
+          <span>Below is the full extracted text from the PDF, formatted to match this style guide.</span>
+        </div>
+        <div class="tag"><span class="tDot"></span> Long read</div>
+      </div>
+      <div class="pBody">
+        <div class="reportNote">Tip: Use <kbd>⌘</kbd> + <kbd>F</kbd> to search within the report on this page.</div>
+        <div class="reportDoc">
+<h3 class="H2" style="margin-top:18px;">Data Governance Course Website Strategy, Competitive Benchmarking, and Design Recommendations</h3>
+<h4 class="H3" style="margin-top:18px;">Executive summary</h4>
+<p class="BodyLg" style="margin-top:10px;">Your website needs to sell the same core curriculum through three very different buying motions: (a) university adoption/procurement, (b) B2B L&amp;D / data-office licensing, and (c) B2C individual learning. In practice, this means one brand and one product backbone, but three segment-specific funnels (messaging, CTAs, pricing pages, and checkout/invoicing mechanics). This multi-motion structure is increasingly common in skills platforms that serve individuals and institutions, such as enterprise team plans, campus plans, and individual subscriptions. [1]</p>
+<p class="BodyLg" style="margin-top:10px;">Your current prototype is a JavaScript app that presents a “You need to enable JavaScript to run this app” message to non-JS clients. That materially limits traditional SEO crawlability and share-preview robustness unless you add server-side rendering (SSR), hybrid rendering, or pre-rendering for key marketing pages. [2]</p>
+<p class="Body" style="margin-top:10px;">Competitor research shows a clear market split:</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Data governance credentials and frameworks (e.g., certification bodies) often monetize via exams/training packages and rely heavily on credibility, rigor, and job-role alignment (e.g., CDMP exam pricing shown publicly). [3]</li>
+<li>Vendor academies (Collibra/Alation/Informatica/IBM) use role-based learning paths, product-aligned credentials, and increasingly micro-credentials or “badges” as adoption accelerators. [4]</li>
+<li>MOOCs and skills libraries normalize free trials, annual per-seat pricing for teams, and LMS/SSO/integration capabilities for enterprise and higher ed. [5]</li>
+</ul>
+<p class="BodyLg" style="margin-top:10px;">A viable differentiated position for your course website is: “vendor-neutral, implementation-grade data governance—built for stewards, program owners, and data leaders—and deployable as courseware (universities), academy licensing (B2B), or self-paced certification (B2C).” Competitors either skew toward product training (vendor academies) or broad libraries (MOOCs), leaving whitespace for a practitioner operating model + templates + capstone artifacts approach.</p>
+<h4 class="H3" style="margin-top:18px;">Competitor landscape and benchmarking</h4>
+<p class="BodyLg" style="margin-top:10px;">The competitive set you should benchmark against is not only “data governance courses” but also (1) governance credentials, (2) vendor enablement academies, and (3) scalable learning platforms with B2B and university-ready integrations (LTI, LMS, SSO/SCIM, reporting). [6]</p>
+<h5 class="Caption" style="margin-top:18px;">Competitor benchmarking table</h5>
+<h5 class="Caption" style="margin-top:18px;">Benchmarking takeaways that should shape your product and website</h5>
+<p class="Body" style="margin-top:10px;">First, credentials and shareable proof are a baseline expectation in this space: digital badges (EDM Council, Alation) and certifications (Collibra, DAMA) are used explicitly as value props. [44]</p>
+<p class="Body" style="margin-top:10px;">Second, role-based learning paths are a repeated adoption tactic in governance-oriented ecosystems. Collibra explicitly markets role-based paths and role-based certifications (e.g., “Data Steward”). [17]</p>
+<p class="BodyLg" style="margin-top:10px;">Third, pricing norms differ sharply by buyer: broad libraries cluster around ~$300–$400 per learner/year for team plans (e.g., Coursera Teams $399/user/year; Udemy Team $30/user/month billed annually; LinkedIn Learning for Teams $379.88/seat/year). [45] In contrast, governance-specific instructor-led training can be $2k–$3k for a short course (Learning Tree). [15]</p>
+<h4 class="H3" style="margin-top:18px;">Personas and decision criteria</h4>
+<p class="Body" style="margin-top:10px;">Your marketing site should explicitly route to segment-specific pages because each segment optimizes for different constraints: procurement friction, integration, pedagogy, and/or career ROI.</p>
+<h5 class="Caption" style="margin-top:18px;">University segment personas</h5>
+<p class="Body" style="margin-top:10px;">Universities are rarely “one buyer.” You are selling to a coalition: faculty/program owners, instructional design/LMS admins, accessibility/compliance, and procurement/finance.</p>
+<p class="Body" style="margin-top:10px;">A useful “default” persona model:</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Program Director / Faculty Champion: wants credible curriculum alignment and student outcomes. University continuing education programs often emphasize microcredentials and digitally shareable certificates; for example, a data governance certificate program describes issuing a microcredential per course and a digital certificate after completion. [46]</li>
+<li>Instructional Designer / LMS Admin: prioritizes integration and grade passback. LTI 1.3 + LTI Advantage are designed to enable secure, richer tool-to-LMS integration, including services like Assignment and Grade Services and Names &amp; Role Provisioning. [47]</li>
+<li>Accessibility Lead: must ensure WCAG conformance and often requests a VPAT during procurement (multiple universities explicitly require or strongly request VPATs). [48]</li>
+<li>Procurement/AP: optimizes for vendor onboarding, invoicing, net terms, and payment rails (e.g., Net 30 via ACH appears as a standard default at some universities). [49]</li>
+</ul>
+<p class="BodyLg" style="margin-top:10px;">Decision criteria (university) typically include: LMS integration method (LTI/SCORM), accessibility documentation (VPAT + remediation plan), privacy posture (FERPA alignment), pricing predictability (per student/course vs license), and procurement friendliness (PO/invoicing, net terms). [50]</p>
+<h5 class="Caption" style="margin-top:18px;">B2B segment personas</h5>
+<p class="Body" style="margin-top:10px;">In B2B, you are selling to a “success economics” coalition (data leadership + L&amp;D + IT/security + procurement).</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Chief Data Officer / Head of Data Governance: buys outcomes (fewer incidents, better data quality, scalable stewardship), and wants role-specific enablement that maps to operating model. (This is reflected in how role-based governance training and certifications are positioned in vendor academies.) [51]</li>
+<li>L&amp;D / Talent Development Lead: wants scalable delivery (seat licensing), analytics, and integration with existing LMS/LXP. Coursera markets LMS integrations as a way to access content and learning data inside existing systems. [52]</li>
+<li>IT / Identity Admin: wants SSO, automated provisioning, minimal user management overhead. Udemy Business positions SCIM as a standard for automating user/group provisioning. [53]</li>
+<li>Security / Vendor Risk: wants DPAs, security questionnaires, and evidence. Trust-center-style signals appear on enterprise vendor pages and are increasingly expected. [54]</li>
+</ul>
+<p class="Body" style="margin-top:10px;">Decision criteria (B2B) usually concentrate on time-to-launch (SSO/SCIM), adoption analytics, seat utilization, content relevance to roles, and procurement readiness (invoice/PO, MSA/DPA).</p>
+<h5 class="Caption" style="margin-top:18px;">B2C segment personas</h5>
+<p class="Body" style="margin-top:10px;">B2C behavior is closer to “skill ROI + low risk.”</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Aspiring or current Data Steward / Analyst: seeks practical templates, job-ready artifacts, and a credible credential. Competitors emphasize certificates and shareable proof (e.g., microcredentials, badges). [55]</li>
+<li>Data Governance Program Manager (career growth): values frameworks, maturity models, and capstone evidence they can show in interviews. [56]</li>
+<li>Manager sponsoring learning: wants quick, measurable completion and minimal disruption (microlearning + clear progress).</li>
+</ul>
+<p class="Body" style="margin-top:10px;">Decision criteria (B2C) cluster around: price, time to complete, sample credibility (preview lesson), certificate value, and tangible takeaways (templates/case studies).</p>
+<h4 class="H3" style="margin-top:18px;">Course packaging and platform feature requirements</h4>
+<p class="Body" style="margin-top:10px;">The strongest packaging strategy is a modular curriculum with role-based paths that can be sold three ways: self-paced, cohort-based, or institutionally licensed.</p>
+<h5 class="Caption" style="margin-top:18px;">Recommended packaging architecture</h5>
+<p class="Body" style="margin-top:10px;">A “course product line” that composes cleanly:</p>
+<p class="BodyLg" style="margin-top:10px;">Core library (vendor-neutral): - Foundations of Data Governance (for broad audience; prerequisites-none) - Operating Model and Roles (RACI, stewardship, councils) - Policies and Controls (classification, access, retention, issue management) - Metadata, Glossary, and Lineage Concepts (platform-neutral) - Data Quality and Observability in Governance (KPIs, controls, triage) - Privacy, Ethics, and Compliance (GDPR/FERPA implications by context) - Maturity Models and Roadmaps (capability assessment → plan) - Capstone: “Build a governance charter + domain model + KPI dashboard + policy pack”</p>
+<p class="Body" style="margin-top:10px;">This structure mirrors how competitors emphasize role-based learning paths and certifications rather than a single monolithic course. [51]</p>
+<p class="BodyLg" style="margin-top:10px;">Role-based learning paths (sellable bundles): - Data Steward Path (Foundations → Stewardship workflows → glossary/meta practices → capstone) - Program Manager Path (Operating model → KPIs/controls → maturity roadmap → capstone) - Data Leader Path (governance strategy, operating model, risk/compliance, change enablement)</p>
+<p class="Body" style="margin-top:10px;">This maps to the role-based narrative seen in vendor education environments. [51]</p>
+<h5 class="Caption" style="margin-top:18px;">Content formats to support all segments</h5>
+<p class="Body" style="margin-top:10px;">A blended-format standard is now table stakes:</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Video + guided readings + quizzes (self-paced baseline).</li>
+<li>Scenario-based case studies (industry variations: finance, healthcare, public sector).</li>
+<li>Applied “labs” that produce artifacts (charter, policy, glossary structure, stewardship workflows).</li>
+<li>Microlearning clips for adoption inside enterprises (10–20 minute chunks; “badgeable” units resemble the micro-credential/badge approach). [57]</li>
+<li>Instructor-led (optional) cohorts for universities and enterprise pilots (weekly workshops or office hours).</li>
+</ul>
+<p class="Body" style="margin-top:10px;">A practical anchor from the market: a vendor-run badge program can be “less than 20 minutes” for introductory onboarding, indicating that short, competency-focused modules can be used to drive activation and completion. [19]</p>
+<h5 class="Caption" style="margin-top:18px;">Required course features by segment</h5>
+<p class="Body" style="margin-top:10px;">Below is a consolidated “must-have” feature set you should plan for.</p>
+<h5 class="Caption" style="margin-top:18px;">Standards and integration recommendations</h5>
+<p class="BodyLg" style="margin-top:10px;">Universities: LTI-first, SCORM-second. LTI 1.3/LTI Advantage are explicitly designed to enable secure integrations and services (names/roles, deep linking, assignment &amp; grade services), which map directly to what faculty and LMS admins care about. [63]</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Publish an “Integrations” page that clearly states: LTI 1.3 + Advantage supported, grade passback supported (AGS), roster sync supported (NRPS), deep links supported. [47]</li>
+<li>Offer SCORM packages for institutions that insist on SCORM-based deployment. Moodle’s SCORM activity supports uploading SCORM/AICC packages, and Blackboard’s SCORM engine supports SCORM 1.2/2004 and AICC (and can play xAPI packages, though it does not include a built-in xAPI LRS). [64]</li>
+</ul>
+<p class="BodyLg" style="margin-top:10px;">B2B: SSO/SCIM + LMS/LXP connectors. Enterprise adoption increasingly expects automated provisioning and strong analytics. Udemy documents SCIM-based user/group management for Udemy Business; Coursera markets LMS integrations aimed at content access and learning data in existing systems. [65]</p>
+<p class="BodyLg" style="margin-top:10px;">Tracking: SCORM is “completion/score”; xAPI is “behavioral.” SCORM defines how content communicates with an LMS and is widely used for web-based learning content interoperability; xAPI extends tracking to a wider range of learning experiences via statements recorded in an LRS. [66]</p>
+<h4 class="H3" style="margin-top:18px;">Site architecture and enrollment flows</h4>
+<h5 class="Caption" style="margin-top:18px;">High-level information architecture</h5>
+<p class="Body" style="margin-top:10px;">Your navigation should separate “learning product discovery” from “buyer motion.” A simple but effective top navigation frame:</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Courses (catalog + paths)</li>
+<li>For Universities (academic adoption)</li>
+<li>For Organizations (B2B)</li>
+<li>Book (the companion book)</li>
+<li>Resources (blog, templates, webinars)</li>
+<li>Pricing</li>
+<li>About / Contact</li>
+</ul>
+<p class="Body" style="margin-top:10px;">This is consistent with how multi-market learning platforms present separate solutions for individuals, businesses, and universities. [67]</p>
+<h5 class="Caption" style="margin-top:18px;">Recommended sitemap</h5>
+<h5 class="Caption" style="margin-top:18px;">Page template recommendations</h5>
+<p class="Body" style="margin-top:10px;">Rather than “one template per page,” use three core templates and reuse them:</p>
+<p class="BodyLg" style="margin-top:10px;">1) Discovery template (Home, Resources hub, Blog): educational + trust-building
+2) Conversion template (Course detail, Pricing): product proof + clear commit
+3) Procurement template (Universities, Organizations): reduce institutional friction</p>
+<p class="Body" style="margin-top:10px;">For institutional/procurement pages, include a dedicated “Procurement readiness” block with: payment terms, invoicing options, accessibility documentation (VPAT), privacy posture (FERPA/GDPR), and security documentation availability.</p>
+<h5 class="Caption" style="margin-top:18px;">Enrollment and procurement flows</h5>
+<h5 class="Caption" style="margin-top:18px;">B2C enrollment flow</h5>
+<p class="BodyLg" style="margin-top:10px;">flowchart TD
+A[SEO / LinkedIn / Webinar] --&gt; B[Course Detail Page]
+B --&gt; C{Commitment level?}
+C --&gt;|Free preview lesson| D[Create account]
+C --&gt;|Buy now| E[Checkout]
+D --&gt; F[Onboarding: role + goals + baseline quiz]
+E --&gt; G[Payment success]
+G --&gt; F
+F --&gt; H[Learning dashboard: path + progress]
+H --&gt; I[Milestone: first template produced]
+I --&gt; J[Certificate + optional badge claim]
+J --&gt; K[Upsell: next path / cohort / book bundle]</p>
+<h5 class="Caption" style="margin-top:18px;">B2B procurement flow</h5>
+<p class="BodyLg" style="margin-top:10px;">flowchart TD
+A[Enterprise Landing] --&gt; B[Request demo]
+B --&gt; C[Discovery call: roles + use cases + seat estimate]
+C --&gt; D[Pilot access: 10-25 seats / 30 days]
+D --&gt; E[Security + legal: DPA, privacy, accessibility docs]
+E --&gt; F[Commercials: invoice/PO, net terms, SOW]
+F --&gt; G[Implementation: SSO + SCIM + LMS/LXP connector]
+G --&gt; H[Launch: cohorts + comms + manager dashboard]
+H --&gt; I[Adoption review: completion, seat utilization, outcomes]
+I --&gt; J[Renewal + expansion]</p>
+<h5 class="Caption" style="margin-top:18px;">Checkout and invoicing options</h5>
+<p class="Body" style="margin-top:10px;">You should implement two parallel payment motions:</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Self-serve checkout (B2C and small teams): credit card, Apple Pay/Google Pay, and subscription support.</li>
+<li>Invoice/PO motion (universities and larger B2B): invoicing with net terms and ACH/Wire options.</li>
+</ul>
+<p class="BodyLg" style="margin-top:10px;">If you use Stripe, it supports free trials without collecting payment details (via Billing/Checkout settings) and provides a customer portal for subscription management and invoices. [68] Stripe Invoicing also supports ACH Direct Debit workflows for invoice payments. [69]</p>
+<p class="Body" style="margin-top:10px;">University finance pages commonly describe Net 30 payment defaults and ACH enrollment requirements, which implies you should be prepared for ACH details, vendor onboarding forms, and invoicing workflows. [70]</p>
+<h5 class="Caption" style="margin-top:18px;">University procurement readiness checklist</h5>
+<p class="Body" style="margin-top:10px;">A good default set of artifacts to have ready (and to mention on your Universities page):</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Accessibility: VPAT/ACR and a remediation plan, as universities explicitly request VPATs as part of procurement. [71]</li>
+<li>WCAG alignment: target WCAG 2.2 AA; contrast minimum 4.5:1 for normal text is explicitly called out in WCAG success criteria documentation. [72]</li>
+<li>FERPA posture: third-party service provider responsibilities are addressed in U.S. Dept. of Education guidance for vendors. [73]</li>
+<li>GDPR posture (if applicable): clarify controller/processor roles and lawful basis, as outlined by the European Commission. [74]</li>
+<li>Payment mechanics: PO acceptance, invoice submission email, net terms (often Net 30). [59]</li>
+</ul>
+<h4 class="H3" style="margin-top:18px;">Pricing, channels, and marketing strategy</h4>
+<h5 class="Caption" style="margin-top:18px;">Pricing strategy principles</h5>
+<p class="Body" style="margin-top:10px;">Your pricing should reflect value density (implementation-grade governance) rather than trying to compete with massive libraries on price. Still, you must map to market anchors:</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Broad-learning subscriptions cluster around $239–$399/year for individuals and ~$360–$399/user/year for teams in major platforms. [75]</li>
+<li>Governance-specific, instructor-led training can be $2,785 for a 3-day course. [15]</li>
+<li>Governance credential programs can carry exam fees around $300 per attempt (CDMP). [8]</li>
+</ul>
+<p class="Body" style="margin-top:10px;">This implies you can price your core self-paced offering comfortably above “cheap marketplace course” pricing, especially if you provide templates/capstone deliverables and strong credentialing.</p>
+<h5 class="Caption" style="margin-top:18px;">Sample pricing tiers</h5>
+<p class="Body" style="margin-top:10px;">These are sample tiers (not legal/financial advice). They’re designed to be internally consistent with the competitive anchors above.</p>
+<h5 class="Caption" style="margin-top:18px;">B2C sample pricing</h5>
+<h5 class="Caption" style="margin-top:18px;">B2B sample pricing</h5>
+<p class="Body" style="margin-top:10px;">Anchor logic: Udemy Team seats are $30/user/month billed annually; Coursera Teams is $399/user/year; LinkedIn Learning for Teams is $379.88/seat/year. [76]</p>
+<p class="Body" style="margin-top:10px;">SCIM-based provisioning is a clear enterprise expectation in the market (documented by Udemy Business), supporting a differentiation story if you include it in Pro/Enterprise. [36]</p>
+<h5 class="Caption" style="margin-top:18px;">University sample licensing</h5>
+<p class="Body" style="margin-top:10px;">For universities, avoid “seat-based forever” complexity where possible; offer predictable models aligned to academic terms, plus procurement-friendly invoicing.</p>
+<p class="BodyLg" style="margin-top:10px;">University program pages show that continuing education offerings often productize governance learning as multi-course certificates with microcredentials and digitally shareable proof (useful patterns to mirror in your “Universities” pitch). [77]</p>
+<h5 class="Caption" style="margin-top:18px;">SEO and content strategy</h5>
+<p class="Body" style="margin-top:10px;">Because your prototype is JavaScript-dependent, prioritize SEO architecture early. Google provides specific guidance on how Search processes JavaScript and best practices for JavaScript web apps. [78]</p>
+<p class="Body" style="margin-top:10px;">Core SEO deliverables:</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Pre-render/SSR for marketing pages: Home, catalog, course detail, pricing, blog. (Google’s JS SEO guidance supports designing JS sites for search processing.) [79]</li>
+<li>XML sitemap + automation: Google documents sitemap best practices and constraints. [80]</li>
+<li>Course structured data: Use Course structured data for course lists to improve discoverability in Search. [81]</li>
+</ul>
+<p class="Body" style="margin-top:10px;">Keyword clusters to build around (no volume claims, just practical clusters):</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>“data governance course / training / certification”</li>
+<li>“data stewardship training”</li>
+<li>“data governance framework / operating model / RACI”</li>
+<li>“data governance policy templates”</li>
+<li>“business glossary / metadata governance”</li>
+<li>“data quality governance metrics”</li>
+<li>“data governance for AI / GenAI governance”</li>
+<li>“CDMP exam prep” (if you align content, without claiming official endorsement)</li>
+</ul>
+<p class="Body" style="margin-top:10px;">Lead magnets (high-conversion for this niche):</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Data Governance Charter template</li>
+<li>Stewardship RACI + role descriptions</li>
+<li>Data domain onboarding checklist</li>
+<li>“First 90 days” governance rollout plan</li>
+<li>KPI pack: quality, adoption, issue management metrics</li>
+<li>Governance maturity self-assessment worksheet</li>
+</ul>
+<h5 class="Caption" style="margin-top:18px;">Conversion optimization</h5>
+<p class="Body" style="margin-top:10px;">Your site must distinguish CTAs by segment:</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>B2C: “Start free preview” and “Enroll”</li>
+<li>B2B: “Book demo” + “Request pilot”</li>
+<li>University: “Download syllabus / instructor kit” + “Request academic pricing”</li>
+</ul>
+<p class="Body" style="margin-top:10px;">Borrow structure from what institutional learning platforms do: separate tabs or pages for individuals, businesses, and universities. [67]</p>
+<p class="Body" style="margin-top:10px;">Critical trust signals to include above-the-fold on each segment page:</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Credential proof: sample certificate, badge metadata (issued, criteria, evidence). Open Badges explicitly defines a standardized method for packaging achievement metadata. [82]</li>
+<li>Integration proof: “LTI 1.3 + Grade passback,” “SCORM export,” “SSO + SCIM” with a short integration checklist. LTI Advantage services (NRPS, Deep Linking, AGS) are explicitly documented by 1EdTech/IMS. [47]</li>
+<li>Compliance proof: VPAT/ACR availability and WCAG target; many universities request VPATs in procurement. [83]</li>
+</ul>
+<h5 class="Caption" style="margin-top:18px;">Marketing channels and partnerships</h5>
+<p class="Body" style="margin-top:10px;">Segment-specific channels:</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Universities: academic partnerships, instructional design communities, and higher-ed LMS ecosystems via LTI alignment. LinkedIn Learning’s higher-ed LTI 1.3 documentation underscores that higher ed expects LTI 1.3 across Blackboard/Canvas/D2L/Moodle. [84]</li>
+<li>B2B: partnerships with data governance consultancies; vendor-adjacent partnerships (tool vendors want customers trained); webinars co-hosted with practitioners.</li>
+<li>B2C: LinkedIn content, SEO templates, webinars, and “preview lesson” funnels.</li>
+</ul>
+<p class="Body" style="margin-top:10px;">An affiliate program is most effective for B2C (newsletter writers, data leaders, community instructors) and for consultancies who want a repeatable enablement asset for client programs.</p>
+<h4 class="H3" style="margin-top:18px;">Branding and accessibility style guide</h4>
+<h5 class="Caption" style="margin-top:18px;">Competitor branding patterns in adjacent markets</h5>
+<p class="Body" style="margin-top:10px;">Across major learning platforms, visual identity leans heavily on trust and clarity:</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Coursera Brand Guide[85] explicitly lists a primary palette of blue/black/white and provides HEX 0056D2 for its blue. [86]</li>
+<li>LinkedIn[87] publishes an “Extended Palette for Screen” document that includes the well-known #0077B5 (among others). [88]</li>
+<li>DataCamp brand[89] describes a refreshed palette and notes its typography as “crisp and modern, yet friendly and warm.” [90]</li>
+<li>Udemy brand[91] anchors on a vivid purple as its brand color, framed as signaling growth and possibility. [92]</li>
+<li>Pluralsight Brand Book[93] explicitly establishes four primary colors (orange, magenta, black, white). [94]</li>
+<li>Alation brand evolution[95] describes a palette evolution that keeps core colors (orange/navy) while adding vivid, energetic accents. [96]</li>
+</ul>
+<p class="Body" style="margin-top:10px;">These references matter because you are selling credibility + operational rigor. A “too playful” brand can lose university and enterprise trust; a “too enterprise-blue” brand can feel generic in B2C markets.</p>
+<h5 class="Caption" style="margin-top:18px;">Recommended brand direction for a data governance education brand</h5>
+<p class="BodyLg" style="margin-top:10px;">Positioning-led visual goal: “authoritative, practical, modern.” You want to signal: - Governance = accountability and rigor (structure, typography, contrast)
+- Learning = approachability (human tone, clear visuals, not overly academic)
+- Practical outcomes = templates, playbooks, and artifacts (diagrammatic visual language)</p>
+<h5 class="Caption" style="margin-top:18px;">Suggested color palettes with accessibility guidance</h5>
+<p class="Body" style="margin-top:10px;">WCAG 2.2 defines contrast targets such as 4.5:1 for normal text (AA). [72]</p>
+<p class="BodyLg" style="margin-top:10px;">Palette A: “Governance Navy + Teal” (recommended baseline) - Navy (primary): #0B1F2A - Teal (actions): #0E6E7C - Paper (background): #F7F8FA - Ink (text): #0F172A - Accent (sparingly): #B6F200 (for highlights, not body text on light backgrounds)</p>
+<p class="Body" style="margin-top:10px;">Rationale: creates enterprise trust without looking like “default SaaS blue,” while keeping contrast strong and UI disciplined.</p>
+<p class="Body" style="margin-top:10px;">Palette B: “Academic Blue + Slate” (if you want university familiarity) - Blue: #0056D2 (Coursera’s blue is a known trust cue; avoid copying overall look) [86]
+- Slate: #111827 - Light gray: #F3F4F6 - Accent: #F59E0B (warm “callout” tone)</p>
+<p class="Body" style="margin-top:10px;">Palette C: “Warm Authority” (if book-led brand is primary) - Charcoal: #111827 - Warm orange: #F97316 - Cream: #FFFBF5 - Accent teal: #14B8A6</p>
+<h5 class="Caption" style="margin-top:18px;">Typography pairings</h5>
+<p class="BodyLg" style="margin-top:10px;">Competitors emphasize readability and UI discipline; for example, Coursera’s brand guide makes clear that color is used to guide CTAs and reinforce trust, which also implies typography needs to do heavy lifting for hierarchy and scanability. [86]</p>
+<p class="BodyLg" style="margin-top:10px;">Recommended (fast-to-ship, web-safe-adjacent): - Headings: Space Grotesk (modern grotesk, strong hierarchy) - Body/UI: Inter (high legibility for long-form educational text) - Code/examples: JetBrains Mono (optional, if you include policy-as-code or SQL examples)</p>
+<p class="Body" style="margin-top:10px;">Rules of use: - Minimum body size 16px; 1.5 line height for long reads. - Avoid ultra-light weights for accessibility. - Maintain consistent H1/H2/H3 scale across pages.</p>
+<h5 class="Caption" style="margin-top:18px;">Logo concept directions</h5>
+<p class="Body" style="margin-top:10px;">You should keep the mark simple enough for: favicon, book spine, slide decks, and LMS integration tiles.</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Governance Grid Mark: a 3×3 grid with one “verified” node (signals control + stewardship)</li>
+<li>Steward Compass: compass-like mark with subtle “G” negative space (signals direction, consistency)</li>
+<li>Ledger Spine: vertical “book spine” line + stacked bars (signals “book + courseware” ecosystem)</li>
+</ul>
+<h5 class="Caption" style="margin-top:18px;">Imagery and tone of voice</h5>
+<p class="Body" style="margin-top:10px;">Imagery should not be “random abstract data waves.” Prioritize:</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>People doing governance work (workshops, whiteboards, data councils)</li>
+<li>Clean diagrams, RACI charts, policy snippets, glossary screenshots (your own IP)</li>
+<li>Industry case-study visuals (sanitized) and outcome charts</li>
+</ul>
+<p class="Body" style="margin-top:10px;">Tone of voice: - Confident and specific (“Here’s the operating model”) rather than vague (“unlock data value”) - Minimize jargon unless defined; governance has heavy vocabulary—use a glossary consistently.</p>
+<h5 class="Caption" style="margin-top:18px;">Accessibility and compliance essentials</h5>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>Contrast: meet WCAG thresholds for text (4.5:1 normal, 3:1 large). [72]</li>
+<li>Video: captions + transcripts by default (accessibility + learning benefit).</li>
+<li>Procurement documentation: maintain VPAT/ACR because it is explicitly requested in university procurement workflows. [83]</li>
+<li>Privacy: if you serve universities, align your product behavior to FERPA guidance for third-party providers; for EU buyers, clearly define controller/processor roles (European Commission guidance). [97]</li>
+</ul>
+<h5 class="Caption" style="margin-top:18px;">Metrics and KPIs to track</h5>
+<p class="Body" style="margin-top:10px;">A minimal KPI set aligned to your three motions:</p>
+<ul class="bullets" style="margin:10px 0 0; padding-left:18px;">
+<li>B2C funnel: organic landing → preview start → purchase → activation (first module completed) → completion → upsell rate.</li>
+<li>B2B funnel: demo request → demo held → pilot started → pilot activation (seat utilization) → conversion to paid → renewal.</li>
+<li>University funnel: academic inquiry → syllabus download → pilot class adoption → procurement completion → student completion rates.</li>
+<li>Learning outcomes: quiz mastery, capstone submission rate, certificate/badge issuance rate (badge standards emphasize metadata-rich proof objects). [82]</li>
+<li>Operational quality: support response time, onboarding time-to-launch (B2B/uni), integration success rate (LTI/SSO). [98]</li>
+</ul>
+<p class="Body" style="margin-top:10px;">[1] [7] [16] [32] [67] https://www.coursera.org/campus</p>
+<p class="Body" style="margin-top:10px;">https://www.coursera.org/campus</p>
+<p class="Body" style="margin-top:10px;">[2] Emergent | Fullstack App</p>
+<p class="Body" style="margin-top:10px;">https://dgm-learn.preview.emergentagent.com/</p>
+<p class="Body" style="margin-top:10px;">[3] [8] [9] [10] [56] [85] [95] About CDMP® Certification</p>
+<p class="Body" style="margin-top:10px;">https://dama.org/certification/about-cdmp-certification/?utm_source=chatgpt.com</p>
+<p class="Body" style="margin-top:10px;">[4] [6] [14] [17] [38] [51] [87] https://www.collibra.com/customer-success/education-and-certifications</p>
+<p class="Body" style="margin-top:10px;">https://www.collibra.com/customer-success/education-and-certifications</p>
+<p class="Body" style="margin-top:10px;">[5] [29] [30] [75] Coursera Plus | Unlimited Access to 10000+ Online Courses</p>
+<p class="Body" style="margin-top:10px;">https://www.coursera.org/courseraplus?utm_source=chatgpt.com</p>
+<p class="Body" style="margin-top:10px;">[11] [47] [63] [98] LTI Advantage Overview | IMS Global Learning Consortium</p>
+<p class="Body" style="margin-top:10px;">https://www.imsglobal.org/lti-advantage-overview?utm_source=chatgpt.com</p>
+<p class="Body" style="margin-top:10px;">[12] [44] [58] https://edmcouncil.org/trainings/dcam-v3-upgrade-course-with-certification-amer-3/</p>
+<p class="Body" style="margin-top:10px;">https://edmcouncil.org/trainings/dcam-v3-upgrade-course-with-certification-amer-3/</p>
+<p class="Body" style="margin-top:10px;">[13] https://training.dataversity.net/learning-paths/dg0-data-governance-learning-plan</p>
+<p class="Body" style="margin-top:10px;">https://training.dataversity.net/learning-paths/dg0-data-governance-learning-plan</p>
+<p class="Body" style="margin-top:10px;">[15] [26] Data Governance and Maturity Training | Learning Tree</p>
+<p class="Body" style="margin-top:10px;">https://www.learningtree.com/courses/data-governance-and-maturity-training/</p>
+<p class="Body" style="margin-top:10px;">[18] [24] https://www.informatica.com/services-and-training/informatica-university.html</p>
+<p class="Body" style="margin-top:10px;">https://www.informatica.com/services-and-training/informatica-university.html</p>
+<p class="Body" style="margin-top:10px;">[19] [21] [54] [57] https://www.alation.com/brilliance-badges/</p>
+<p class="Body" style="margin-top:10px;">https://www.alation.com/brilliance-badges/</p>
+<p class="Body" style="margin-top:10px;">[20] Alation Pricing</p>
+<p class="Body" style="margin-top:10px;">https://www.alation.com/pricing/?utm_source=chatgpt.com</p>
+<p class="Body" style="margin-top:10px;">[22] [34] [35] [37] [76] Compare Udemy Plans and Pricing</p>
+<p class="Body" style="margin-top:10px;">https://www.udemy.com/pricing/?srsltid=AfmBOoqeBznw5AuZcL3H6xD1tx1aC0MYfkLPyZ5hMijUtDNLWHePOCl7&amp;utm_source=chatgpt.com</p>
+<p class="Body" style="margin-top:10px;">[23] [25] https://now.informatica.com/Data-Governance-and-Catalog-Training-Path.html</p>
+<p class="Body" style="margin-top:10px;">https://now.informatica.com/Data-Governance-and-Catalog-Training-Path.html</p>
+<p class="Body" style="margin-top:10px;">[27] https://www.ibm.com/training/course/foundations-of-data-governance-with-ibm-knowledge-catalog-on-ibm-cloud-pak-for-data-6XS747G</p>
+<p class="Body" style="margin-top:10px;">https://www.ibm.com/training/course/foundations-of-data-governance-with-ibm-knowledge-catalog-on-ibm-cloud-pak-for-data-6XS747G</p>
+<p class="Body" style="margin-top:10px;">[28] [49] [59] [70] https://finance.princeton.edu/quick-links/suppliers-and-payees/information-suppliers/work-procurement-purchase-orders-invoices</p>
+<p class="Body" style="margin-top:10px;">https://finance.princeton.edu/quick-links/suppliers-and-payees/information-suppliers/work-procurement-purchase-orders-invoices</p>
+<p class="Body" style="margin-top:10px;">[31] https://www.coursera.org/</p>
+<p class="Body" style="margin-top:10px;">https://www.coursera.org/</p>
+<p class="Body" style="margin-top:10px;">[33] [80] https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap</p>
+<p class="Body" style="margin-top:10px;">https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap</p>
+<p class="Body" style="margin-top:10px;">[36] [53] [65] https://business-support.udemy.com/hc/en-us/articles/360035200594-Automating-User-and-Group-Management-With-SCIM</p>
+<p class="Body" style="margin-top:10px;">https://business-support.udemy.com/hc/en-us/articles/360035200594-Automating-User-and-Group-Management-With-SCIM</p>
+<p class="Body" style="margin-top:10px;">[39] [40] Plans and Pricing - Choose a Package</p>
+<p class="Body" style="margin-top:10px;">https://www.datacamp.com/pricing?utm_source=chatgpt.com</p>
+<p class="Body" style="margin-top:10px;">[41] [89] Upskill Your Team in Data and AI</p>
+<p class="Body" style="margin-top:10px;">https://www.datacamp.com/business/learn-teams?utm_source=chatgpt.com</p>
+<p class="Body" style="margin-top:10px;">[42] [78] [79] https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics</p>
+<p class="Body" style="margin-top:10px;">https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics</p>
+<p class="Body" style="margin-top:10px;">[43] https://www.pluralsight.com/individuals/pricing</p>
+<p class="Body" style="margin-top:10px;">https://www.pluralsight.com/individuals/pricing</p>
+<p class="Body" style="margin-top:10px;">[45] https://www.coursera.org/business/compare-plans</p>
+<p class="Body" style="margin-top:10px;">https://www.coursera.org/business/compare-plans</p>
+<p class="Body" style="margin-top:10px;">[46] [55] [77] Certificate in Data Governance - McMaster Continuing Education</p>
+<p class="Body" style="margin-top:10px;">https://continuing.mcmaster.ca/programs/tech-data/data-governance/certificate/</p>
+<p class="Body" style="margin-top:10px;">[48] [50] [71] [83] https://digitalaccessibility.unc.edu/procuring-accessible-digital-material/</p>
+<p class="Body" style="margin-top:10px;">https://digitalaccessibility.unc.edu/procuring-accessible-digital-material/</p>
+<p class="Body" style="margin-top:10px;">[52] https://www.coursera.org/business/integrations</p>
+<p class="Body" style="margin-top:10px;">https://www.coursera.org/business/integrations</p>
+<p class="Body" style="margin-top:10px;">[60] [84] https://learn.microsoft.com/en-us/linkedin/learning/sso-auth/sso-docs/lti-13-implementation</p>
+<p class="Body" style="margin-top:10px;">https://learn.microsoft.com/en-us/linkedin/learning/sso-auth/sso-docs/lti-13-implementation</p>
+<p class="Body" style="margin-top:10px;">[61] [64] [66] SCORM activity - MoodleDocs</p>
+<p class="Body" style="margin-top:10px;">https://docs.moodle.org/en/SCORM_activity?utm_source=chatgpt.com</p>
+<p class="Body" style="margin-top:10px;">[62] https://xapi.com/</p>
+<p class="Body" style="margin-top:10px;">https://xapi.com/</p>
+<p class="Body" style="margin-top:10px;">[68] https://docs.stripe.com/billing/subscriptions/trials</p>
+<p class="Body" style="margin-top:10px;">https://docs.stripe.com/billing/subscriptions/trials</p>
+<p class="Body" style="margin-top:10px;">[69] https://docs.stripe.com/invoicing/ach-direct-debit</p>
+<p class="Body" style="margin-top:10px;">https://docs.stripe.com/invoicing/ach-direct-debit</p>
+<p class="Body" style="margin-top:10px;">[72] https://www.w3.org/TR/WCAG22/</p>
+<p class="Body" style="margin-top:10px;">https://www.w3.org/TR/WCAG22/</p>
+<p class="Body" style="margin-top:10px;">[73] [97] https://studentprivacy.ed.gov/resources/responsibilities-third-party-service-providers-under-ferpa</p>
+<p class="Body" style="margin-top:10px;">https://studentprivacy.ed.gov/resources/responsibilities-third-party-service-providers-under-ferpa</p>
+<p class="Body" style="margin-top:10px;">[74] https://commission.europa.eu/law/law-topic/data-protection/data-protection-explained_en</p>
+<p class="Body" style="margin-top:10px;">https://commission.europa.eu/law/law-topic/data-protection/data-protection-explained_en</p>
+<p class="Body" style="margin-top:10px;">[81] https://developers.google.com/search/docs/appearance/structured-data/course</p>
+<p class="Body" style="margin-top:10px;">https://developers.google.com/search/docs/appearance/structured-data/course</p>
+<p class="Body" style="margin-top:10px;">[82] https://www.1edtech.org/standards/open-badges</p>
+<p class="Body" style="margin-top:10px;">https://www.1edtech.org/standards/open-badges</p>
+<p class="Body" style="margin-top:10px;">[86] [93] https://www.coursera.org/about/brand-guide</p>
+<p class="Body" style="margin-top:10px;">https://www.coursera.org/about/brand-guide</p>
+<p class="Body" style="margin-top:10px;">[88] [91] https://brand.linkedin.com/content/dam/brand/site/brand-assets/linkedin-palette-screen.pdf</p>
+<p class="Body" style="margin-top:10px;">https://brand.linkedin.com/content/dam/brand/site/brand-assets/linkedin-palette-screen.pdf</p>
+<p class="Body" style="margin-top:10px;">[90] https://www.datacamp.com/blog/meet-the-new-datacamp</p>
+<p class="Body" style="margin-top:10px;">https://www.datacamp.com/blog/meet-the-new-datacamp</p>
+<p class="Body" style="margin-top:10px;">[92] https://about.udemy.com/udemy-news/welcome-to-our-brand-new-brand/</p>
+<p class="Body" style="margin-top:10px;">https://about.udemy.com/udemy-news/welcome-to-our-brand-new-brand/</p>
+<p class="Body" style="margin-top:10px;">[94] https://relayto.com/explore/pluralsight-brand-book-q0al2h2r3zqgp/75ruaX8736</p>
+<p class="Body" style="margin-top:10px;">https://relayto.com/explore/pluralsight-brand-book-q0al2h2r3zqgp/75ruaX8736</p>
+<p class="Body" style="margin-top:10px;">[96] https://www.alation.com/blog/alation-new-mission-brand-evolution/</p>
+<p class="Body" style="margin-top:10px;">https://www.alation.com/blog/alation-new-mission-brand-evolution/</p>
+</div>
+      </div>
+    </div>
+
+</section>
+
+
+</main>
+
+<footer>
+  <div class="inner">
+    <div>© <span id="year"></span> Data Governance Course • Style Guide</div>
+    <div style="display:flex; gap:14px; flex-wrap:wrap;">
+      <a href="#brand">Brand</a>
+      <a href="#colors">Colors</a>
+      <a href="#type">Type</a>
+      <a href="#components">UI</a>
+      <a href="#imagery">Imagery</a>
+      <a href="#video">Video</a>
+      <a href="#voice">Voice</a>
+      <a href="#report">Report</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
